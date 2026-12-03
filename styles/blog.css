@@ -1,6 +1,6 @@
 @font-face {
 font-family:'OCRA';
-src: url ('https://wrygrinn.net/fonts/OCRA.woff');
+src: url ('/fonts/OCRA.woff');
 }
 
 body {
@@ -14,6 +14,20 @@ body {
 	background-color:#000000;
 }
 
+#inner {
+	border: hidden;
+	width: 94%;
+	height: 73vh;
+}
+
+#arc {
+	border: solid 1px #ddd;
+	margin: auto;
+	margin-bottom: 9px;
+	padding: 2px;
+	width: 95px;
+}
+
 a,
 a:link {
 	font-family: OCR A;
@@ -22,7 +36,6 @@ a:link {
 	color: #a6a6a6;
 	text-decoration: none;
 }
-
 
 
 h1 {
@@ -278,3 +291,19 @@ a:hover {
 background-color: #ddd;
 color: #000;
 }
+#topost {
+	font-family: 'OCRA';
+	font-weight: bold;
+	color: #fff;
+    border-bottom: 2px dotted;
+	font-size: 13px;
+}
+
+#topost:hover {
+	font-family: 'OCRA';
+	font-weight: bold;
+	color: #bbb;
+    border-bottom: 2px dotted;
+	font-size: 13px;
+}
+
