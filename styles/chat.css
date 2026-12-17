@@ -1,137 +1,220 @@
-#top_banner {
-  display: none;
+@keyframes hovering {
+ from {
+   margin-bottom: 3px;
+ }
+ to {
+   margin-bottom: 0;
+ }
+}
+body {
+  background: #ddd;
+  font-family: Verdana, sans-serif;
 }
 .msgWrapper {
-  background-color: #FFEEEE;
-  align-items: center !important;
-  padding: 5px;
-}
-.msgWrapper:before {
-  all: unset !important;
+    margin: 5px;
 }
 .allMessages {
-  display: block;
-  width: 100%;
-  background-color: #F0E0D6;
-  color: #800000;
-  font-family: times;
-  font-size: 11pt;
-  letter-spacing: 0.5;
-  padding-right:26px;
-  border-radius: 2px;
-  max-width: calc(100vw - 62px);
-  border: outset 1px #FED;
+ display: flex;
+ gap: 2.5vh;
+background: linear-gradient(#eee 9%, #eef 35%, #fff 73%, #fff 24%, #fff 70% );
+ border: 1px solid rgb(208, 208, 191);
+ font-size: 8pt;
+ border-radius: 0 3px 3px 3px;
+ margin: 0;
+ line-height: 9pt;
+ position: relative;
+ color: #555;
+ width: auto;
+ padding: 5px;
 }
-.allMessages + #timestamp {
-  display: none !important;
+.msgWrapper:nth-child(6n) {
+    margin-top: 20px;
 }
-.allMessages code {
-  font-size: 8pt;
-
+.msgWrapper:nth-child(6n) > .allMessages:before {
+    content: attr(time);
+    position: absolute;
+    bottom: calc(100% + 3px);
+    width: 100%;
+    text-align: center;
 }
-.allMessages:after {
-  all: unset;
-  content: attr(time);
-  position: absolute;
-  top: 10px;
-  right: 3px;
+br {
+ height: 6pt;
+}
+.allMessages:hover:after {
+ content: ' ';
+ position: absolute;
+ left: 0;
+ top: 0;
+ height: 100%;
+ width: 100%;
+ border-radius: inherit;
+ background-color: rgba(0, 0, 0, 0.12);
+ pointer-events: none;
 }
 .senderInfo {
-  color: #117743;
-  font-weight: bold;
-  font-family: times;
-  position: relative;
+ display: block;
+ margin: 2px;
+ font-family: Verdana;
+ font-style: normal;
+ color: #004CE3;
+ font-weight: bold;
+ text-align: justify;
+ min-width: 50px;
+ max-width: 30%;
+ word-break: break-all;
 }
-
-.senderInfo {
-  color: #117743;
-  font-weight: bold;
-  font-family: times;
-  position: relative;
+/* .sent > .senderInfo {
+   text-align: right;
 }
-.senderInfo:has(.mod) {
-  color: #800080;
+ .recieved > .senderInfo {
+   text-align: left;
 }
-.senderInfo:has(.mod)::before {
-    content: ">";
+ */
+#background {
+ background-color: #eee;
 }
-.senderInfo:has(.verified_icon) {
-  color: #FF0000;
+.msgBody {
+ text-align: justify;
+ cursor: text;
 }
-.senderInfo:after {
-  content: "\00a0";
-  display: inline-block;
-  height: 16px;
-  width: fit-content;
+#input, #nameEntry {
+ color: #333;
+background: linear-gradient(#bbb 9%, #ccc 35%, #eee 73%, #bbb 24%, #ddd 70% );
+ border: none;
+ font-family: Verdana;
+ font-size: 8pt;
+ padding: 5px;
+ width: calc(100% - 10px);
+ border-radius: 0;
+ margin: 0;
+ border-top: solid 1px #555;
 }
-.senderInfo .mod.badge, .senderInfo .verified_icon.devTag{
+#input:focus, #nameEntry:focus {
+ outline: dotted 1px #000;
+}
+#input:empty::before {
+ content: "Leave a comment...";
+}
+a {
+ font-family: inherit;
+}
+#timestamp {
+ color: #555;
+ text-align: center;
+ font-size: 8pt;
+ margin: 0;
+}
+#timestamp:after {
+    content: "\2934";
+    font-size: 12pt;
+    font-weight: bold;
+}
+.badge {
   display: none;
 }
-.senderInfo:has(.mod):after {
-  content: "\00a0##\00a0 Mod\00a0";
+.senderInfo:has(.owner) {
+ font-family: Verdana;
+ font-weight: bold;
+ color: #F33;
 }
-.senderInfo:has(.verified_icon):after {
-  content: "\00a0##\00a0 Admin\00a0";
+.senderInfo:has(.mod) {
+  font-family: Verdana;
+  font-weight: bold;
+  color: #3F3;
 }
-.senderInfo:before {
-  content: " ";
-  display: inline-block;
-  position: absolute;
-  right:-14pt;
-  height: 16px;
-  width: 16px;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
+#top_banner {
+ display: none;
 }
-
-.senderInfo + pre {
-  white-space: normal;
+#settings {
+ filter: invert(50%);
+ opacity: 0.75;
 }
-.senderInfo + pre blockquote {
-  all: unset;
-  display: block;
-  color: #789922 !important;
+#settings:hover {
+ filter: invert(10%);
 }
-.senderInfo + pre a {
-  color: #00F !important;
-  text-decoration: underline;
+blockquote {
+ font-style: italic;
 }
-.senderInfo + pre a p:before {
-  content: "\003E";
-  margin-right: 3px;
-  display: inline-block;
+#loadMore {
+ font-size: 10pt;
+ font-family: Verdana;
 }
-.senderInfo + pre blockquote p:before {
-  content: "\003E";
-  margin-right: 3px;
-  display: inline-block;
+.pinned {
+ position: sticky;
+ top: 0;
+ z-index: 2;
+ border-radius: 5px;
+ max-height: 15vh;
+ overflow: hidden;
+ cursor: default;
 }
-.senderInfo + pre s {
-  user-select: none;
-  text-decoration: none;
-  color: #000;
-  background-color: #000;
+.pinned:hover {
+ max-height: none;
+ height: auto;
+ box-shadow: 0px 2px 5px #000;
+ background-color: #FFF;
 }
-.senderInfo + pre s:active {
-  color: #FFF;
+.pinned::before {
+ content: "\23F7";
+ text-align: center;
+ display: flex;
+ align-items: flex-end;
+ justify-content: center;
+ position: absolute;
+ left: 0;
+ bottom: 0;
+ z-index: 2;
+ width: 100%;
+ height: 15vh;
+ max-height: 15vh;
+ animation: 500ms linear infinite alternate hovering;
 }
-.senderInfo + pre img:not(.emoji) {
-  display: block;
-  box-sizing: content-box;
-  position: relative;
-  margin-bottom: 16px;
-  overflow: visible;
-  overflow-clip-margin: unset;
+.pinned:hover::before {
+ display: none;
 }
-.senderInfo + pre img:not(.emoji):after {
-  content: attr(src);
-  display: block;
-  color: #555;
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  z-index: 100;
-  text-align: center;
-  min-width: 100%;
+.pinned > .allMessages {
+ box-shadow: 0 0 3px #000;
+}
+.pinned > .allMessages:hover {
+ box-shadow: none;
+}
+.pinned > .allMessages::before {
+ content: " ";
+ display: block;
+ position: absolute;
+ left: 0;
+ top: 0;
+ width: 100%;
+ height: 15vh;
+ max-height: 100%;
+ background: linear-gradient(transparent, transparent, #333);
+ opacity: 0.75 
+}
+.pinned > .allMessages:hover::before {
+ display: none;
+}
+.pinned:after {
+ display: inline-block;
+ position: absolute;
+ right: 2px;
+ top: 2px;
+ content: "⁎";
+}
+#replyBanner {
   font-size: 8pt;
+  font-family: Verdana, sans-serif;
+}
+#is_typing {
+  background-color: #FFF;
+  border: solid 1px #333;
+  height: 15px;
+  border-radius: 8px;
+  left: calc(50% - 15px);
+}
+#is_typing > span {
+  background-color: #333;
+}
+pre:has(>code){
+  margin: 5px;
+  background-color: rgba(0, 0, 0, 0.25);
 }
